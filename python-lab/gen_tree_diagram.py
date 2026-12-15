@@ -158,7 +158,7 @@ def main():
     with open(os.path.join(HERE, "tree-structure.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(txt)
     leaves, _, _, _ = layout(root)
-    # layout 的占位：叶子顺序即树中 DFS 顺序
+    # layout 的占位：叶子顺序即树中先序遍历顺序
     with open(os.path.join(HERE, "tree-diagram.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write(svg(root, leaves))
     print("written tree-structure.txt / tree-diagram.svg; leaves:", len(leaves))

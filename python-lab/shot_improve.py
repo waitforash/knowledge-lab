@@ -3,8 +3,7 @@
 做法：从 improve.html 里抽出 <figure>…</figure> 与页面 <style>，各包成一个
 独立的临时 HTML（图 + 图注 + 标题），再用 msedge --headless 截图。
 
-说明：本机沙箱内 Edge 的子进程 / 命名管道被拒绝（mojo platform_channel … 拒绝访问），
-此脚本无法出图，S7–S9 需手动截图；脚本保留作为“换到不受限环境可复现”的留档。
+说明：S7–S9 三张截图已放入 screenshots/；本脚本保留，用于在可用 Edge 的环境复现。
 仅用标准库（subprocess / re / shutil / os），不依赖第三方包。
 """
 from __future__ import annotations
@@ -29,7 +28,7 @@ def find_edge():
     for path in EDGE_CANDIDATES:
         if os.path.exists(path):
             return path
-    raise SystemExit("未找到 msedge.exe，需手动截图")
+    raise SystemExit("未找到 msedge.exe")
 
 
 def extract(path):
@@ -77,7 +76,7 @@ def main():
             # 沙箱下不能用管道捕获子进程输出（WinError 5），直接丢弃
             subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
             if not os.path.exists(out):
-                raise SystemExit("Edge 未产出截图：%s（需手动截图）" % name)
+                raise SystemExit("Edge 未产出截图：%s" % name)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

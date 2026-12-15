@@ -412,7 +412,7 @@ def page_shell(title, eyebrow, h1, lede, body):
 <p class="disclaimer">本页面由本地 Python 标准库脚本生成，仅用于课程教学与方法对照，不构成任何医疗建议或临床决策依据。</p>
 </header>
 {body}
-<footer>知识表达与推理实验 · 图搜索式诊断系统（贝叶斯网络 + 决策树） ·
+<footer>知识表达与推理实验 · 贝叶斯网络与决策树诊断系统 ·
 数据 {esc(dataset_meta_line())} · 所有数字来自本仓库 run.py 的实测输出</footer>
 </div>
 </body>
