@@ -1,0 +1,17 @@
+SPLIT E_123 gain=0.577001 n=4000
+  E_123=0 -> SPLIT E_88 gain=0.543395 n=2774
+    E_88=0 -> SPLIT E_97 gain=0.512872 n=2155
+      E_97=0 -> SPLIT E_144 gain=0.505238 n=1347
+        E_144=0 -> LEAF label=sinu n=1021 p_majority=0.784
+        E_144=1 -> LEAF label=pneu n=326 p_majority=0.488
+      E_97=1 -> SPLIT E_94 gain=0.340656 n=808
+        E_94=0 -> LEAF label=urti n=729 p_majority=0.849
+        E_94=1 -> LEAF label=flu n=79 p_majority=1.000
+    E_88=1 -> LEAF label=flu n=619 p_majority=1.000
+  E_123=1 -> SPLIT E_144 gain=0.539348 n=1226
+    E_144=0 -> SPLIT E_94 gain=0.418251 n=793
+      E_94=0 -> SPLIT E_161 gain=0.212909 n=682
+        E_161=0 -> LEAF label=bron n=651 p_majority=0.982
+        E_161=1 -> LEAF label=pneu n=31 p_majority=1.000
+      E_94=1 -> LEAF label=pneu n=111 p_majority=1.000
+    E_144=1 -> LEAF label=pneu n=433 p_majority=1.000
