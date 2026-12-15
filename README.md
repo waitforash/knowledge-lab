@@ -16,7 +16,6 @@ my-knowledge-lab/
 ├─ .gitignore                忽略 __pycache__/、*.pyc、系统文件、截图临时文件与大体积原始数据
 ├─ 截图清单.md               9 张交付截图的编号、来源、图注（9 张已齐）
 ├─ 实验报告骨架.md           7 节报告结构与正文（6 处正文已补全；第 6 节改进、第 7 节心得已写）
-├─ 完整数据体检.md           官方 DDXPlus 原始数据的只读体检（49 类 / 223 证据 / 行数 / 编码）
 ├─ data/
 │  └─ ddxplus.js             网站原样数据（69,564 B，md5 7bfd105e…），只读不改
 └─ python-lab/
@@ -35,7 +34,6 @@ my-knowledge-lab/
    ├─ gen_tree_diagram.py     用同参数重训决策树，生成 tree-structure.txt 与 tree-diagram.svg
    ├─ tree-structure.txt      实际训练树的缩进文本（17 节点 / 9 叶 / 深 4）
    ├─ tree-diagram.svg        实际训练树的结构示意（非手绘，供报告第 4 节）
-   ├─ shot_improve.py         S7–S9 截图脚本（留档，可复现 improve.html 三张图）
    ├─ compare_check.py       自洽性回归 + 可选 baseline 逐字段对照
    ├─ results.json           所有实测数值（脚本写，不手改）
    ├─ report.html            报告一：test-156 全证据诊断
