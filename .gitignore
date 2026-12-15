@@ -1,0 +1,35 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# ---- 系统 / 编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- 截图目录：只忽略临时文件，目录本身与正式截图照常提交 ----
+screenshots/*.tmp
+screenshots/*.part
+screenshots/*.crdownload
+screenshots/~$*
+screenshots/.DS_Store
+
+# ---- 大文件：完整 DDXPlus 原始数据（725 MB）永不入库 ----
+ddxplus-raw/
+ddxplus-raw*/
+*.zip
+
+# ---- 本地临时产物 ----
+*.log
+# notes/ 下的检查点与运行日志作为报告证据保留
+!notes/*.log
+*.bak
+_tmp_*.json

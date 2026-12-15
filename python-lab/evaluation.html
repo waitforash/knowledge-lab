@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留出集评估 · 1000 例</title>
+<style>
+:root{
+  --bg:#f5f3ee; --card:#fffdf9; --ink:#1d2430; --muted:#68717f;
+  --line:#e4dfd4; --accent:#1f6f5c; --accent-soft:#e3f1ec;
+  --warm:#b45309; --warm-soft:#fdf0e2; --blue:#2b5f8a; --blue-soft:#e7f0f7;
+  --shadow:0 1px 2px rgba(29,36,48,.05),0 12px 30px -18px rgba(29,36,48,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+.page{max-width:1080px;margin:0 auto;padding:44px 24px 90px}
+.hero{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:30px}
+.eyebrow{margin:0 0 10px;color:var(--accent);font-size:12px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase}
+h1{margin:0 0 12px;font:600 34px/1.25 "Iowan Old Style",Georgia,"Songti SC",serif;
+  letter-spacing:-.01em}
+.lede{margin:0;color:var(--muted);max-width:74ch}
+.disclaimer{margin:16px 0 0;padding:9px 13px;border-left:3px solid var(--warm);
+  background:var(--warm-soft);color:#7c4a12;font-size:13px;border-radius:0 8px 8px 0}
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid.metrics{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font:600 20px/1.3 "Iowan Old Style",Georgia,"Songti SC",serif}
+.card h2 + .sub{margin:0 0 18px;color:var(--muted);font-size:13px}
+.card.flush{padding:0;overflow:hidden}
+.card.flush h2{padding:20px 24px 0;margin:0}
+.card.flush .body{padding:16px 24px 22px}
+.section{margin-top:34px}
+.section > h2{font:600 24px/1.3 "Iowan Old Style",Georgia,"Songti SC",serif;margin:0 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;font-size:12.5px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:#f0ede6;border:1px solid var(--line);font-size:12.5px;color:#49515d}
+.badge.good{background:var(--accent-soft);border-color:#bfe0d5;color:#155e4c}
+.badge.warn{background:var(--warm-soft);border-color:#f0d3b3;color:#8a4a09}
+.badge.blue{background:var(--blue-soft);border-color:#c8dcea;color:#24506f}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;margin:0}
+.kv div{border-top:1px solid var(--line);padding-top:9px}
+.kv dt{color:var(--muted);font-size:12px;letter-spacing:.02em}
+.kv dd{margin:2px 0 0;font-weight:600;font-size:15px;word-break:break-word}
+.bar-row{margin:0 0 14px}
+.bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px}
+.bar-head span{font-weight:600}
+.bar-head b{font-variant-numeric:tabular-nums;font-weight:600}
+.bar-head .tag{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.track{position:relative;height:11px;background:#ece8df;border-radius:999px;overflow:visible}
+.track i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#2a8a72,#1f6f5c)}
+.track i.alt{background:linear-gradient(90deg,#4c86b3,#2b5f8a)}
+.track em.prior{position:absolute;top:-4px;bottom:-4px;width:2px;background:#4b5563;
+  border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:4px;
+  color:var(--muted);font-size:12.5px}
+.legend i{display:inline-block;width:22px;height:8px;border-radius:999px;
+  background:linear-gradient(90deg,#2a8a72,#1f6f5c);vertical-align:middle;margin-right:6px}
+.legend em{display:inline-block;width:2px;height:14px;background:#4b5563;
+  vertical-align:middle;margin-right:6px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;
+  background:#efece5;color:#4b5563;border:1px solid var(--line)}
+.pill.yes{background:var(--accent-soft);color:#155e4c;border-color:#bfe0d5}
+.pill.no{background:#f1f0ee;color:#5d6470}
+.pill.unknown{background:var(--warm-soft);color:#8a4a09;border-color:#f0d3b3}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12px;color:var(--muted);font-weight:600;background:#f8f6f1;
+  border-top:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.good{background:var(--accent-soft);font-weight:700;color:#155e4c}
+.table-scroll{overflow-x:auto}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+ol.steps li{position:relative;padding:0 0 18px 46px;counter-increment:step}
+ol.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;
+  font:600 12px/20px "Cascadia Mono",Consolas,monospace;color:var(--accent);
+  background:var(--accent-soft);border:1px solid #bfe0d5;border-radius:8px;
+  width:32px;height:24px;text-align:center}
+ol.steps li:after{content:"";position:absolute;left:16px;top:28px;bottom:4px;width:1px;
+  background:var(--line)}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li:last-child:after{display:none}
+ol.steps strong{display:block;margin-bottom:2px}
+ol.steps p{margin:0;color:var(--muted);font-size:13.5px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px 20px;box-shadow:var(--shadow)}
+.metric b{display:block;font:600 30px/1.2 "Iowan Old Style",Georgia,serif;
+  font-variant-numeric:tabular-nums;color:var(--accent)}
+.metric.alt b{color:var(--blue)}
+.metric.warm b{color:var(--warm)}
+.metric span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--blue);font-size:13px}
+summary.good{color:#155e4c;font-weight:600}
+summary.bad{color:#a03a2a;font-weight:600}
+details .inner{margin-top:8px;padding:10px 12px;background:#f8f6f1;border-radius:10px;
+  border:1px solid var(--line)}
+.note{padding:12px 15px;border-radius:12px;background:var(--blue-soft);
+  border:1px solid #c8dcea;color:#24506f;font-size:13.5px}
+.note.warn{background:var(--warm-soft);border-color:#f0d3b3;color:#7c4a12}
+.callout{font:600 22px/1.35 "Iowan Old Style",Georgia,"Songti SC",serif;margin:0 0 4px}
+.split{height:1px;background:var(--line);margin:20px 0}
+.delta-pos{color:#155e4c;font-weight:600}
+.delta-neg{color:#a03a2a;font-weight:600}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px}
+code{font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  background:#f0ede6;padding:1px 5px;border-radius:5px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">EVALUATION / HELD-OUT TEST</p>
+<h1>1000 例留出集：三种模型的对照</h1>
+<p class="lede">贝叶斯网络 Top-1、剪枝决策树、未剪枝决策树——同一训练集、同一测试集，只改变模型假设或剪枝强度。</p>
+<p class="disclaimer">本页面由本地 Python 标准库脚本生成，仅用于课程教学与方法对照，不构成任何医疗建议或临床决策依据。</p>
+</header>
+
+<div class="grid metrics">
+  <div class="metric"><b>97.8%</b><span>贝叶斯网络 Top-1 · 978/1000</span></div>
+  <div class="metric alt"><b>85.8%</b><span>剪枝树（depth=4, leaf=8）· 858/1000</span></div>
+  <div class="metric warm"><b>96.5%</b><span>未剪枝树 · 334 节点</span></div>
+  <div class="metric"><b>17</b><span>当前剪枝树节点 · 9 叶 · 深度 4</span></div>
+</div>
+
+<div class="section">
+  <h2>评估口径</h2>
+  <div class="card">
+    <p>训练集 4000 例建模型，留出测试集 1000 例只用于汇报。
+    BN 使用 16 个证据特征；两棵决策树使用 18 个特征（含年龄分箱、性别）。
+    未剪枝树仅把 <code>max_depth</code> 设为 <code>None</code>、
+    <code>min_leaf</code> 设为 1，仍保留纯度与零增益停止条件，作为“不预剪枝”的对照。</p>
+    <div class="legend" style="margin-top:10px">
+      <span class="badge">α = 1.0</span>
+      <span class="badge">DT max_depth = 4</span>
+      <span class="badge">DT min_leaf = 8</span>
+      <span class="badge">测试集不参与调参</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>混淆矩阵</h2>
+  <div class="grid two">
+    <div class="card">
+      <h2>贝叶斯网络</h2>
+      <p class="sub">行为真实类别，列为预测类别；对角线为正确。</p>
+      <div class="table-scroll"><table><thead><tr><th>真实 \ 预测</th><th class="num">上呼吸道感染</th><th class="num">支气管炎</th><th class="num">肺炎</th><th class="num">流感</th><th class="num">过敏性鼻窦炎</th></tr></thead><tbody><tr><th>上呼吸道感染</th><td class="num good">196</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td></tr><tr><th>支气管炎</th><td class="num">1</td><td class="num good">198</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr><tr><th>肺炎</th><td class="num">1</td><td class="num">10</td><td class="num good">189</td><td class="num">0</td><td class="num">0</td></tr><tr><th>流感</th><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num good">195</td><td class="num">0</td></tr><tr><th>过敏性鼻窦炎</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num good">200</td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>剪枝决策树</h2>
+      <p class="sub">同一测试集、同一批真实标签。</p>
+      <div class="table-scroll"><table><thead><tr><th>真实 \ 预测</th><th class="num">上呼吸道感染</th><th class="num">支气管炎</th><th class="num">肺炎</th><th class="num">流感</th><th class="num">过敏性鼻窦炎</th></tr></thead><tbody><tr><th>上呼吸道感染</th><td class="num good">148</td><td class="num">0</td><td class="num">34</td><td class="num">0</td><td class="num">18</td></tr><tr><th>支气管炎</th><td class="num">23</td><td class="num good">154</td><td class="num">0</td><td class="num">0</td><td class="num">23</td></tr><tr><th>肺炎</th><td class="num">0</td><td class="num">10</td><td class="num good">179</td><td class="num">0</td><td class="num">11</td></tr><tr><th>流感</th><td class="num">10</td><td class="num">0</td><td class="num">11</td><td class="num good">177</td><td class="num">2</td></tr><tr><th>过敏性鼻窦炎</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num good">200</td></tr></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>教学病例对照表</h2>
+  <div class="card flush">
+    <h2>10 个病例：4 典型 + 3 非典型 + 3 易混淆</h2>
+    <p class="sub" style="padding:0 24px">挑选规则与教程一致，但正式指标只来自上面 1000 例；
+    本表用于解释两种模型的差异，不能当作准确率。</p>
+    <div class="body table-scroll">
+      <table><thead><tr><th>病例 / 类型</th><th>金标准</th><th>贝叶斯 Top-1</th>
+      <th>后验排序（展开）</th><th>决策树与规则（展开）</th></tr></thead>
+      <tbody><tr><td>test-156<br><span class="small muted">典型 · 7 项阳性</span></td><td>上呼吸道感染</td><td><span class="good">上呼吸道感染</span></td><td><details><summary class="good">上呼吸道感染 &gt;99.9%</summary><div class="inner"><div>上呼吸道感染 &gt;99.9%</div><div>流感 7.88e-11</div><div>支气管炎 6.05e-14</div><div>肺炎 2.87e-14</div><div>过敏性鼻窦炎 1.97e-16</div></div></details></td><td><details><summary class="good">上呼吸道感染</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 0 THEN 上呼吸道感染<br>叶内比例 84.9% · n=729</div></details></td></tr><tr><td>test-201<br><span class="small muted">典型 · 7 项阳性</span></td><td>支气管炎</td><td><span class="good">支气管炎</span></td><td><details><summary class="good">支气管炎 &gt;99.9%</summary><div class="inner"><div>支气管炎 &gt;99.9%</div><div>肺炎 5.86e-08</div><div>上呼吸道感染 1.81e-09</div><div>流感 4.60e-10</div><div>过敏性鼻窦炎 6.11e-13</div></div></details></td><td><details><summary class="good">支气管炎</summary><div class="inner">IF COPD 史 = 1 AND 肌肉酸痛 = 0 AND 寒战 = 0 AND 食欲下降 = 0 THEN 支气管炎<br>叶内比例 98.2% · n=651</div></details></td></tr><tr><td>test-556<br><span class="small muted">典型 · 7 项阳性</span></td><td>肺炎</td><td><span class="good">肺炎</span></td><td><details><summary class="good">肺炎 &gt;99.9%</summary><div class="inner"><div>肺炎 &gt;99.9%</div><div>支气管炎 4.43e-10</div><div>流感 3.72e-10</div><div>上呼吸道感染 9.11e-14</div><div>过敏性鼻窦炎 8.13e-20</div></div></details></td><td><details><summary class="good">肺炎</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 1 THEN 肺炎<br>叶内比例 48.8% · n=326</div></details></td></tr><tr><td>test-20<br><span class="small muted">典型 · 8 项阳性</span></td><td>流感</td><td><span class="good">流感</span></td><td><details><summary class="good">流感 &gt;99.9%</summary><div class="inner"><div>流感 &gt;99.9%</div><div>上呼吸道感染 1.97e-10</div><div>肺炎 5.79e-11</div><div>支气管炎 9.32e-17</div><div>过敏性鼻窦炎 2.36e-20</div></div></details></td><td><details><summary class="good">流感</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 1 THEN 流感<br>叶内比例 &gt;99.9% · n=619</div></details></td></tr><tr><td>test-19<br><span class="small muted">非典型 · 1 项阳性</span></td><td>过敏性鼻窦炎</td><td><span class="good">过敏性鼻窦炎</span></td><td><details><summary class="good">过敏性鼻窦炎 99.3%</summary><div class="inner"><div>过敏性鼻窦炎 99.3%</div><div>支气管炎 0.4%</div><div>上呼吸道感染 0.2%</div><div>流感 0.1%</div><div>肺炎 2.70e-04</div></div></details></td><td><details><summary class="good">过敏性鼻窦炎</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎<br>叶内比例 78.4% · n=1021</div></details></td></tr><tr><td>test-29<br><span class="small muted">非典型 · 1 项阳性</span></td><td>过敏性鼻窦炎</td><td><span class="good">过敏性鼻窦炎</span></td><td><details><summary class="good">过敏性鼻窦炎 99.9%</summary><div class="inner"><div>过敏性鼻窦炎 99.9%</div><div>上呼吸道感染 0.1%</div><div>支气管炎 1.57e-04</div><div>流感 1.35e-04</div><div>肺炎 1.30e-05</div></div></details></td><td><details><summary class="good">过敏性鼻窦炎</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎<br>叶内比例 78.4% · n=1021</div></details></td></tr><tr><td>test-32<br><span class="small muted">非典型 · 1 项阳性</span></td><td>过敏性鼻窦炎</td><td><span class="good">过敏性鼻窦炎</span></td><td><details><summary class="good">过敏性鼻窦炎 99.9%</summary><div class="inner"><div>过敏性鼻窦炎 99.9%</div><div>上呼吸道感染 0.1%</div><div>支气管炎 1.57e-04</div><div>流感 1.35e-04</div><div>肺炎 1.30e-05</div></div></details></td><td><details><summary class="good">过敏性鼻窦炎</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎<br>叶内比例 78.4% · n=1021</div></details></td></tr><tr><td>test-719<br><span class="small muted">混淆 · 3 项阳性</span></td><td>上呼吸道感染</td><td><span class="good">上呼吸道感染</span></td><td><details><summary class="good">上呼吸道感染 30.6%</summary><div class="inner"><div>上呼吸道感染 30.6%</div><div>过敏性鼻窦炎 28.2%</div><div>流感 23.4%</div><div>支气管炎 16.7%</div><div>肺炎 1.1%</div></div></details></td><td><details><summary class="bad">过敏性鼻窦炎</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎<br>叶内比例 78.4% · n=1021</div></details></td></tr><tr><td>test-331<br><span class="small muted">混淆 · 5 项阳性</span></td><td>上呼吸道感染</td><td><span class="bad">流感</span></td><td><details><summary class="bad">流感 51.9%</summary><div class="inner"><div>流感 51.9%</div><div>上呼吸道感染 48.1%</div><div>支气管炎 2.28e-07</div><div>肺炎 5.03e-08</div><div>过敏性鼻窦炎 5.78e-11</div></div></details></td><td><details><summary class="good">上呼吸道感染</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 0 THEN 上呼吸道感染<br>叶内比例 84.9% · n=729</div></details></td></tr><tr><td>test-956<br><span class="small muted">混淆 · 5 项阳性</span></td><td>流感</td><td><span class="good">流感</span></td><td><details><summary class="good">流感 51.9%</summary><div class="inner"><div>流感 51.9%</div><div>上呼吸道感染 48.1%</div><div>支气管炎 2.28e-07</div><div>肺炎 5.03e-08</div><div>过敏性鼻窦炎 5.78e-11</div></div></details></td><td><details><summary class="bad">上呼吸道感染</summary><div class="inner">IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 0 THEN 上呼吸道感染<br>叶内比例 84.9% · n=729</div></details></td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>第一眼的差异</h2>
+  <div class="grid two">
+    <div class="card">
+      <h2>剪枝 vs 未剪枝</h2>
+      <p>剪枝树把节点数从 334 压到 17，
+      准确率从 96.5% 变为 85.8%。
+      这组差值就是“预剪枝是否划算”的直接证据：节点更少、规则更短，
+      但可能牺牲一部分拟合能力。</p>
+      <p class="small muted">树深上限 4、叶最少 8 例是课程指定参数，不是在本测试集上调出来的；
+      若要用测试集选参，必须再划验证集。</p>
+    </div>
+    <div class="card">
+      <h2>BN vs DT</h2>
+      <p>BN 假设 16 个证据在给定疾病后条件独立，参数少、概率可解释；
+      决策树自动挑特征、给规则，但只输出叶内频率，且对未知值只能回退。</p>
+      <p>两者准确率不必相同，也不该用其中一个去“证明”另一个错；
+      它们回答的是不同问题。</p>
+    </div>
+  </div>
+</div>
+
+<footer>知识表达与推理实验 · 图搜索式诊断系统（贝叶斯网络 + 决策树） ·
+数据 DDXPlus 教学子集 4000 / 1000 · 16 证据 + 年龄性别 · 5 类 · 所有数字来自本仓库 run.py 的实测输出</footer>
+</div>
+</body>
+</html>

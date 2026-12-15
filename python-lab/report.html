@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>病例 test-156 · 完整证据诊断报告</title>
+<style>
+:root{
+  --bg:#f5f3ee; --card:#fffdf9; --ink:#1d2430; --muted:#68717f;
+  --line:#e4dfd4; --accent:#1f6f5c; --accent-soft:#e3f1ec;
+  --warm:#b45309; --warm-soft:#fdf0e2; --blue:#2b5f8a; --blue-soft:#e7f0f7;
+  --shadow:0 1px 2px rgba(29,36,48,.05),0 12px 30px -18px rgba(29,36,48,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+.page{max-width:1080px;margin:0 auto;padding:44px 24px 90px}
+.hero{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:30px}
+.eyebrow{margin:0 0 10px;color:var(--accent);font-size:12px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase}
+h1{margin:0 0 12px;font:600 34px/1.25 "Iowan Old Style",Georgia,"Songti SC",serif;
+  letter-spacing:-.01em}
+.lede{margin:0;color:var(--muted);max-width:74ch}
+.disclaimer{margin:16px 0 0;padding:9px 13px;border-left:3px solid var(--warm);
+  background:var(--warm-soft);color:#7c4a12;font-size:13px;border-radius:0 8px 8px 0}
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid.metrics{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font:600 20px/1.3 "Iowan Old Style",Georgia,"Songti SC",serif}
+.card h2 + .sub{margin:0 0 18px;color:var(--muted);font-size:13px}
+.card.flush{padding:0;overflow:hidden}
+.card.flush h2{padding:20px 24px 0;margin:0}
+.card.flush .body{padding:16px 24px 22px}
+.section{margin-top:34px}
+.section > h2{font:600 24px/1.3 "Iowan Old Style",Georgia,"Songti SC",serif;margin:0 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;font-size:12.5px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:#f0ede6;border:1px solid var(--line);font-size:12.5px;color:#49515d}
+.badge.good{background:var(--accent-soft);border-color:#bfe0d5;color:#155e4c}
+.badge.warn{background:var(--warm-soft);border-color:#f0d3b3;color:#8a4a09}
+.badge.blue{background:var(--blue-soft);border-color:#c8dcea;color:#24506f}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;margin:0}
+.kv div{border-top:1px solid var(--line);padding-top:9px}
+.kv dt{color:var(--muted);font-size:12px;letter-spacing:.02em}
+.kv dd{margin:2px 0 0;font-weight:600;font-size:15px;word-break:break-word}
+.bar-row{margin:0 0 14px}
+.bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px}
+.bar-head span{font-weight:600}
+.bar-head b{font-variant-numeric:tabular-nums;font-weight:600}
+.bar-head .tag{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.track{position:relative;height:11px;background:#ece8df;border-radius:999px;overflow:visible}
+.track i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#2a8a72,#1f6f5c)}
+.track i.alt{background:linear-gradient(90deg,#4c86b3,#2b5f8a)}
+.track em.prior{position:absolute;top:-4px;bottom:-4px;width:2px;background:#4b5563;
+  border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:4px;
+  color:var(--muted);font-size:12.5px}
+.legend i{display:inline-block;width:22px;height:8px;border-radius:999px;
+  background:linear-gradient(90deg,#2a8a72,#1f6f5c);vertical-align:middle;margin-right:6px}
+.legend em{display:inline-block;width:2px;height:14px;background:#4b5563;
+  vertical-align:middle;margin-right:6px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;
+  background:#efece5;color:#4b5563;border:1px solid var(--line)}
+.pill.yes{background:var(--accent-soft);color:#155e4c;border-color:#bfe0d5}
+.pill.no{background:#f1f0ee;color:#5d6470}
+.pill.unknown{background:var(--warm-soft);color:#8a4a09;border-color:#f0d3b3}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12px;color:var(--muted);font-weight:600;background:#f8f6f1;
+  border-top:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.good{background:var(--accent-soft);font-weight:700;color:#155e4c}
+.table-scroll{overflow-x:auto}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+ol.steps li{position:relative;padding:0 0 18px 46px;counter-increment:step}
+ol.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;
+  font:600 12px/20px "Cascadia Mono",Consolas,monospace;color:var(--accent);
+  background:var(--accent-soft);border:1px solid #bfe0d5;border-radius:8px;
+  width:32px;height:24px;text-align:center}
+ol.steps li:after{content:"";position:absolute;left:16px;top:28px;bottom:4px;width:1px;
+  background:var(--line)}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li:last-child:after{display:none}
+ol.steps strong{display:block;margin-bottom:2px}
+ol.steps p{margin:0;color:var(--muted);font-size:13.5px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px 20px;box-shadow:var(--shadow)}
+.metric b{display:block;font:600 30px/1.2 "Iowan Old Style",Georgia,serif;
+  font-variant-numeric:tabular-nums;color:var(--accent)}
+.metric.alt b{color:var(--blue)}
+.metric.warm b{color:var(--warm)}
+.metric span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--blue);font-size:13px}
+summary.good{color:#155e4c;font-weight:600}
+summary.bad{color:#a03a2a;font-weight:600}
+details .inner{margin-top:8px;padding:10px 12px;background:#f8f6f1;border-radius:10px;
+  border:1px solid var(--line)}
+.note{padding:12px 15px;border-radius:12px;background:var(--blue-soft);
+  border:1px solid #c8dcea;color:#24506f;font-size:13.5px}
+.note.warn{background:var(--warm-soft);border-color:#f0d3b3;color:#7c4a12}
+.callout{font:600 22px/1.35 "Iowan Old Style",Georgia,"Songti SC",serif;margin:0 0 4px}
+.split{height:1px;background:var(--line);margin:20px 0}
+.delta-pos{color:#155e4c;font-weight:600}
+.delta-neg{color:#a03a2a;font-weight:600}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px}
+code{font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  background:#f0ede6;padding:1px 5px;border-radius:5px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">REPORT / FULL EVIDENCE</p>
+<h1>一次完整证据下的双模型诊断</h1>
+<p class="lede">同一份 16 项证据，分别交给贝叶斯网络做后验更新、交给决策树走判定路径；所有数值由本地 Python 标准库实现算出。</p>
+<p class="disclaimer">本页面由本地 Python 标准库脚本生成，仅用于课程教学与方法对照，不构成任何医疗建议或临床决策依据。</p>
+</header>
+
+<div class="grid two">
+  
+<div class="card">
+  <h2>病例 test-156</h2>
+  <p class="sub">金标准在页面中仅用于事后核对，未参与任何推理。</p>
+  <dl class="kv">
+    <div><dt>年龄</dt><dd>18 岁 · 18–39</dd></div>
+    <div><dt>性别</dt><dd>男</dd></div>
+    <div><dt>已观测证据</dt><dd>16 / 16</dd></div>
+    <div><dt>测试标签</dt><dd>上呼吸道感染 <span class="muted small">(urti)</span></dd></div>
+  </dl>
+  <div class="badges"><span class="badge blue">完整证据 · 16/16</span><span class="badge">BN 不使用年龄 / 性别</span></div>
+</div>
+  <div class="card">
+    <h2>本次推理的读法</h2>
+    <p class="sub">先验来自训练频数；后验是证据约束后的条件概率。</p>
+    <p>贝叶斯网络回答“在这些症状下，各类疾病的概率分别是多少”，
+    它给出整条分布而不是一条路径；决策树回答“按哪几个判定条件能走到哪个类别”，
+    给出的是节点里的训练样本频率。两者假设不同，Top-1 不必一致。</p>
+    <p class="note">16 项证据全部观测后，只剩下查询变量 Disease，没有隐藏变量需要消元，因此轨迹长度为 0；z 由 5 个先验分别乘入 16 个似然后求和得到。</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>疾病后验分布</h2>
+  <div class="grid two">
+    <div class="card">
+      <h2>后验 vs 先验</h2>
+      <p class="sub">彩条 = 当前后验；黑色短线 = 训练集先验。</p>
+      <div class="bar-row"><div class="bar-head"><span>上呼吸道感染</span><b>&gt;99.9%</b></div><div class="track"><i class="" style="width:100.00%"></i><em class="prior" title="训练先验 20.0%" style="left:20.00%"></em></div></div><div class="bar-row"><div class="bar-head"><span>流感</span><b>7.88e-11</b></div><div class="track"><i class="" style="width:0.00%"></i><em class="prior" title="训练先验 20.0%" style="left:20.00%"></em></div></div><div class="bar-row"><div class="bar-head"><span>支气管炎</span><b>6.05e-14</b></div><div class="track"><i class="" style="width:0.00%"></i><em class="prior" title="训练先验 20.0%" style="left:20.00%"></em></div></div><div class="bar-row"><div class="bar-head"><span>肺炎</span><b>2.87e-14</b></div><div class="track"><i class="" style="width:0.00%"></i><em class="prior" title="训练先验 20.0%" style="left:20.00%"></em></div></div><div class="bar-row"><div class="bar-head"><span>过敏性鼻窦炎</span><b>1.97e-16</b></div><div class="track"><i class="" style="width:0.00%"></i><em class="prior" title="训练先验 20.0%" style="left:20.00%"></em></div></div><div class="legend"><span><i></i>当前后验</span><span><em></em>训练先验（短线位置）</span></div>
+      <p class="small muted">条形为线性刻度：Top-1 后验超过 99.9% 时，其余分支的条宽已无法显示，
+      它们的具体量级见右侧 Top-3 表（小数用科学计数法）。</p>
+    </div>
+    <div class="card">
+      <h2>Top-3 与先验位移</h2>
+      <p class="sub">后验排序第一不等于确诊，只表示模型下的相对可能性。</p>
+      <div class="table-scroll"><table><thead><tr><th>排名</th><th>疾病</th>
+      <th class="num">后验</th><th class="num">先验</th><th class="num">位移</th></tr></thead><tbody>
+      <tr><td>1</td><td>上呼吸道感染</td><td class="num">&gt;99.9%</td><td class="num">20.0%</td><td class="num delta-pos">+80.0 pp</td></tr><tr><td>2</td><td>流感</td><td class="num">7.88e-11</td><td class="num">20.0%</td><td class="num delta-neg">-20.0 pp</td></tr><tr><td>3</td><td>支气管炎</td><td class="num">6.05e-14</td><td class="num">20.0%</td><td class="num delta-neg">-20.0 pp</td></tr>
+      </tbody></table></div>
+      <div class="split"></div>
+      <p class="small muted">全部 5 类的排序见左侧条形图；数值同时写入
+      <code>results.json</code> 的 <code>case.bn.posterior</code>。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>决策树判定路径</h2>
+  <div class="grid two">
+    <div class="card">
+      <h2>沿规则走到结论</h2>
+      <p class="sub">参数：max_depth=4，min_leaf=8；年龄、性别参与建树。</p>
+      <ol class="steps"><li><strong>COPD 史 = 否</strong><p>沿该分支进入下一层。</p></li><li><strong>乏力 = 否</strong><p>沿该分支进入下一层。</p></li><li><strong>咽痛 = 是</strong><p>沿该分支进入下一层。</p></li><li><strong>寒战 = 否</strong><p>沿该分支进入下一层。</p></li><li><strong>结论：上呼吸道感染</strong><p>当前节点覆盖 729 条训练样本，叶内多数类比例 84.9%。</p></li></ol>
+    </div>
+    <div class="card">
+      <h2>当前节点分布</h2>
+      <p class="sub">节点覆盖 729 条训练样本，深度 4。</p>
+      <div class="bar-row"><div class="bar-head"><span>上呼吸道感染</span><b>84.9%</b></div><div class="track"><i class="" style="width:84.91%"></i></div></div><div class="bar-row"><div class="bar-head"><span>支气管炎</span><b>10.6%</b></div><div class="track"><i class="" style="width:10.56%"></i></div></div><div class="bar-row"><div class="bar-head"><span>流感</span><b>4.5%</b></div><div class="track"><i class="" style="width:4.53%"></i></div></div>
+      <p class="small muted" style="margin-top:12px">这里的百分比是叶内样本频率，
+      不是概率模型的置信度。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>模型与证据</h2>
+  
+<div class="grid metrics">
+  <div class="metric"><b>0.0011</b><span>证据联合概率 z</span></div>
+  <div class="metric alt"><b>0</b><span>待消元变量 / 轨迹条数</span></div>
+  <div class="metric"><b>17</b><span>BN 节点（1 + 16）</span></div>
+  <div class="metric warm"><b>17</b><span>决策树节点 · 9 叶</span></div>
+</div>
+  <div class="grid two" style="margin-top:18px">
+    <div class="card">
+      <h2>本病例的 16 项证据</h2>
+      <p class="sub">位掩码解码结果；BN 只接收这 16 项，不读年龄与性别。</p>
+      <div class="table-scroll"><table><thead><tr><th>特征</th><th>编码</th><th>类型</th><th>本病例取值</th></tr></thead><tbody><tr><td>鼻塞/流涕</td><td>E_181</td><td>症状</td><td><span class="pill yes">是</span></td></tr><tr><td>咽痛</td><td>E_97</td><td>症状</td><td><span class="pill yes">是</span></td></tr><tr><td>咳嗽</td><td>E_201</td><td>症状</td><td><span class="pill no">否</span></td></tr><tr><td>咳痰</td><td>E_77</td><td>症状</td><td><span class="pill yes">是</span></td></tr><tr><td>呼吸困难</td><td>E_66</td><td>症状</td><td><span class="pill no">否</span></td></tr><tr><td>寒战</td><td>E_94</td><td>症状</td><td><span class="pill no">否</span></td></tr><tr><td>多汗</td><td>E_50</td><td>症状</td><td><span class="pill yes">是</span></td></tr><tr><td>肌肉酸痛</td><td>E_144</td><td>症状</td><td><span class="pill yes">是</span></td></tr><tr><td>食欲下降</td><td>E_161</td><td>症状</td><td><span class="pill no">否</span></td></tr><tr><td>乏力</td><td>E_88</td><td>症状</td><td><span class="pill no">否</span></td></tr><tr><td>夜间加重</td><td>E_219</td><td>症状</td><td><span class="pill no">否</span></td></tr><tr><td>喘鸣</td><td>E_214</td><td>症状</td><td><span class="pill no">否</span></td></tr><tr><td>吸烟</td><td>E_79</td><td>风险因素</td><td><span class="pill no">否</span></td></tr><tr><td>COPD 史</td><td>E_123</td><td>风险因素</td><td><span class="pill no">否</span></td></tr><tr><td>二手烟</td><td>E_222</td><td>风险因素</td><td><span class="pill yes">是</span></td></tr><tr><td>接触史</td><td>E_41</td><td>风险因素</td><td><span class="pill yes">是</span></td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>BN 结构摘要</h2>
+      <p class="sub">星形结构：Disease → 16 个条件独立的证据节点。</p>
+      <dl class="kv">
+        <div><dt>平滑系数 α</dt><dd>1.0</dd></div>
+        <div><dt>训练样本</dt><dd>4000</dd></div>
+        <div><dt>CPT 父值组合</dt><dd>81</dd></div>
+        <div><dt>归一化最大偏差</dt><dd>0.00e+00</dd></div>
+      </dl>
+      <div class="split"></div>
+      <p class="small muted">17 个因子先按证据筛行，再相乘；因为所有证据都已观测，
+      没有求和消元步骤（消元轨迹长度为 0）。先验、CPT 行数与归一化校验见上方
+      「BN 结构摘要」，变量消元的完整过程在隐藏证据（<code>--hide</code>）场景里才会出现。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>IF–THEN 规则表</h2>
+  <div class="card flush">
+    <h2>从剪枝树提取的 9 条规则</h2>
+    <p class="sub" style="padding:0 24px">每条规则对应一个叶节点；覆盖样本数与叶内比例均来自训练集。</p>
+    <div class="body"><div class="table-scroll"><table><thead><tr><th>IF–THEN 规则</th><th class="num">覆盖训练样本</th><th class="num">叶内多数类比例</th><th>类别分布</th></tr></thead><tbody><tr><td>IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 0 THEN 上呼吸道感染</td><td class="num">729</td><td class="num">84.9%</td><td class="mono">{&quot;urti&quot;: 619, &quot;bron&quot;: 77, &quot;flu&quot;: 33}</td></tr><tr><td>IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 1 THEN 流感</td><td class="num">79</td><td class="num">&gt;99.9%</td><td class="mono">{&quot;flu&quot;: 79}</td></tr><tr><td>IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎</td><td class="num">1021</td><td class="num">78.4%</td><td class="mono">{&quot;sinu&quot;: 800, &quot;bron&quot;: 84, &quot;pneu&quot;: 54, &quot;urti&quot;: 71, &quot;flu&quot;: 12}</td></tr><tr><td>IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 1 THEN 肺炎</td><td class="num">326</td><td class="num">48.8%</td><td class="mono">{&quot;urti&quot;: 110, &quot;pneu&quot;: 159, &quot;flu&quot;: 57}</td></tr><tr><td>IF COPD 史 = 0 AND 乏力 = 1 THEN 流感</td><td class="num">619</td><td class="num">&gt;99.9%</td><td class="mono">{&quot;flu&quot;: 619}</td></tr><tr><td>IF COPD 史 = 1 AND 肌肉酸痛 = 0 AND 寒战 = 0 AND 食欲下降 = 0 THEN 支气管炎</td><td class="num">651</td><td class="num">98.2%</td><td class="mono">{&quot;bron&quot;: 639, &quot;pneu&quot;: 12}</td></tr><tr><td>IF COPD 史 = 1 AND 肌肉酸痛 = 0 AND 寒战 = 0 AND 食欲下降 = 1 THEN 肺炎</td><td class="num">31</td><td class="num">&gt;99.9%</td><td class="mono">{&quot;pneu&quot;: 31}</td></tr><tr><td>IF COPD 史 = 1 AND 肌肉酸痛 = 0 AND 寒战 = 1 THEN 肺炎</td><td class="num">111</td><td class="num">&gt;99.9%</td><td class="mono">{&quot;pneu&quot;: 111}</td></tr><tr><td>IF COPD 史 = 1 AND 肌肉酸痛 = 1 THEN 肺炎</td><td class="num">433</td><td class="num">&gt;99.9%</td><td class="mono">{&quot;pneu&quot;: 433}</td></tr></tbody></table></div></div>
+  </div>
+</div>
+
+<footer>知识表达与推理实验 · 图搜索式诊断系统（贝叶斯网络 + 决策树） ·
+数据 DDXPlus 教学子集 4000 / 1000 · 16 证据 + 年龄性别 · 5 类 · 所有数字来自本仓库 run.py 的实测输出</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,2374 @@
+{
+  "runs": [
+    {
+      "at": "2026-12-01T20:07:26+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": false,
+      "html": "report.html"
+    },
+    {
+      "at": "2026-12-01T20:07:35+08:00",
+      "case": 156,
+      "hide": [
+        "E_123"
+      ],
+      "evaluate": false,
+      "html": "missing.html"
+    },
+    {
+      "at": "2026-12-01T20:07:52+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": true,
+      "html": "evaluation.html"
+    },
+    {
+      "at": "2026-12-01T20:08:31+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": false,
+      "html": "report.html"
+    },
+    {
+      "at": "2026-12-01T20:08:32+08:00",
+      "case": 156,
+      "hide": [
+        "E_123"
+      ],
+      "evaluate": false,
+      "html": "missing.html"
+    },
+    {
+      "at": "2026-12-01T20:08:33+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": true,
+      "html": "evaluation.html"
+    },
+    {
+      "at": "2026-12-01T20:09:02+08:00",
+      "case": 156,
+      "hide": [
+        "E_123"
+      ],
+      "evaluate": false,
+      "html": "missing.html"
+    },
+    {
+      "at": "2026-12-01T20:13:33+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": false,
+      "html": "report.html"
+    },
+    {
+      "at": "2026-12-01T20:20:13+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": false,
+      "html": "report.html"
+    },
+    {
+      "at": "2026-12-01T20:21:23+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": false,
+      "html": "report.html"
+    },
+    {
+      "at": "2026-12-01T20:21:23+08:00",
+      "case": 156,
+      "hide": [
+        "E_123"
+      ],
+      "evaluate": false,
+      "html": "missing.html"
+    },
+    {
+      "at": "2026-12-01T20:21:24+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": true,
+      "html": "evaluation.html"
+    },
+    {
+      "script": "improve.py",
+      "at": "2026-12-01T20:47:27+08:00",
+      "python": "3.12.7",
+      "dt": true,
+      "bn": true
+    },
+    {
+      "at": "2026-12-15T14:01:37+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": false,
+      "html": "shots/report.html"
+    },
+    {
+      "at": "2026-12-15T14:01:37+08:00",
+      "case": 156,
+      "hide": [
+        "E_123"
+      ],
+      "evaluate": false,
+      "html": "shots/missing.html"
+    },
+    {
+      "at": "2026-12-15T14:01:37+08:00",
+      "case": 156,
+      "hide": [],
+      "evaluate": true,
+      "html": "shots/evaluation.html"
+    }
+  ],
+  "generated_at": "2026-12-15T14:01:37+08:00",
+  "python": "3.12.7",
+  "parameters": {
+    "bn_alpha": 1.0,
+    "bn_features": 16,
+    "dt_max_depth": 4,
+    "dt_min_leaf": 8,
+    "dt_features": 18,
+    "age_bins": [
+      "<18 未成年",
+      "18–39",
+      "40–64",
+      "65+"
+    ],
+    "note": "core.js 的 buildTree 默认 minLeaf=4；本项目按课程要求固定 min_leaf=8。"
+  },
+  "dataset": {
+    "file": "data/ddxplus.js",
+    "md5": "7bfd105ea4523329b8fee2fa8aba9607",
+    "bytes": 69564,
+    "shape": [
+      4000,
+      1000,
+      16,
+      5
+    ],
+    "shape_expected": [
+      4000,
+      1000,
+      16,
+      5
+    ],
+    "shape_ok": true,
+    "labels": [
+      "urti",
+      "bron",
+      "pneu",
+      "flu",
+      "sinu"
+    ],
+    "label_names": {
+      "urti": "上呼吸道感染",
+      "bron": "支气管炎",
+      "pneu": "肺炎",
+      "flu": "流感",
+      "sinu": "过敏性鼻窦炎"
+    },
+    "feature_keys": [
+      "E_181",
+      "E_97",
+      "E_201",
+      "E_77",
+      "E_66",
+      "E_94",
+      "E_50",
+      "E_144",
+      "E_161",
+      "E_88",
+      "E_219",
+      "E_214",
+      "E_79",
+      "E_123",
+      "E_222",
+      "E_41"
+    ],
+    "dt_features": [
+      "E_181",
+      "E_97",
+      "E_201",
+      "E_77",
+      "E_66",
+      "E_94",
+      "E_50",
+      "E_144",
+      "E_161",
+      "E_88",
+      "E_219",
+      "E_214",
+      "E_79",
+      "E_123",
+      "E_222",
+      "E_41",
+      "age",
+      "sex"
+    ],
+    "age_bins": [
+      "<18 未成年",
+      "18–39",
+      "40–64",
+      "65+"
+    ],
+    "test156": {
+      "id": "test-156",
+      "index": 156,
+      "gold": "urti",
+      "gold_name": "上呼吸道感染",
+      "age": 18,
+      "age_group": "18–39",
+      "sex": "男",
+      "positive": [
+        "E_181",
+        "E_97",
+        "E_77",
+        "E_50",
+        "E_144",
+        "E_222",
+        "E_41"
+      ],
+      "negative": [
+        "E_201",
+        "E_66",
+        "E_94",
+        "E_161",
+        "E_88",
+        "E_219",
+        "E_214",
+        "E_79",
+        "E_123"
+      ],
+      "evidence": {
+        "E_181": 1,
+        "E_97": 1,
+        "E_201": 0,
+        "E_77": 1,
+        "E_66": 0,
+        "E_94": 0,
+        "E_50": 1,
+        "E_144": 1,
+        "E_161": 0,
+        "E_88": 0,
+        "E_219": 0,
+        "E_214": 0,
+        "E_79": 0,
+        "E_123": 0,
+        "E_222": 1,
+        "E_41": 1
+      }
+    }
+  },
+  "bayes": {
+    "node_count": 17,
+    "node_count_expected": 17,
+    "validate_ok": true,
+    "cpt_parent_assignments": 81,
+    "cpt_max_deviation": 0.0,
+    "checkpoint": {
+      "evidence": {
+        "E_201": 1,
+        "E_123": 0
+      },
+      "posterior_sum": 1.0,
+      "posterior": [
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.32056363825175704
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 0.2646230943990226
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.26170445732844505
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 0.08473399774938224
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 0.06837481227139316
+        }
+      ],
+      "top3": [
+        {
+          "value": "flu",
+          "p": 0.32056363825175704
+        },
+        {
+          "value": "sinu",
+          "p": 0.2646230943990226
+        },
+        {
+          "value": "urti",
+          "p": 0.26170445732844505
+        }
+      ],
+      "z": 0.512017649143973,
+      "trace_len": 14,
+      "peak_rows": 10
+    }
+  },
+  "tree": {
+    "parameters": {
+      "max_depth": 4,
+      "min_leaf": 8,
+      "features": 18
+    },
+    "root": {
+      "feature": "E_123",
+      "gain": 0.5770012989308757,
+      "n": 4000
+    },
+    "size": {
+      "nodes": 17,
+      "leaves": 9,
+      "depth": 4
+    },
+    "rule_count": 9,
+    "case156": {
+      "label": "urti",
+      "label_name": "上呼吸道感染",
+      "confidence": 0.8491083676268861,
+      "fallback": false,
+      "path": [
+        {
+          "feature": "E_123",
+          "value": 0,
+          "fallback": false
+        },
+        {
+          "feature": "E_88",
+          "value": 0,
+          "fallback": false
+        },
+        {
+          "feature": "E_97",
+          "value": 1,
+          "fallback": false
+        },
+        {
+          "feature": "E_94",
+          "value": 0,
+          "fallback": false
+        }
+      ],
+      "node_n": 729,
+      "node_counts": {
+        "urti": 619,
+        "bron": 77,
+        "flu": 33
+      }
+    }
+  },
+  "case": {
+    "id": "test-156",
+    "index": 156,
+    "gold": "urti",
+    "gold_name": "上呼吸道感染",
+    "age": 18,
+    "age_group": "18–39",
+    "sex": "男",
+    "hidden": [],
+    "observed": 16,
+    "evidence": {
+      "E_181": 1,
+      "E_97": 1,
+      "E_201": 0,
+      "E_77": 1,
+      "E_66": 0,
+      "E_94": 0,
+      "E_50": 1,
+      "E_144": 1,
+      "E_161": 0,
+      "E_88": 0,
+      "E_219": 0,
+      "E_214": 0,
+      "E_79": 0,
+      "E_123": 0,
+      "E_222": 1,
+      "E_41": 1
+    },
+    "bn": {
+      "z": 0.001071828335647425,
+      "trace_len": 0,
+      "peak_rows": 1,
+      "posterior": [
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.9999999999210781
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 7.88325232454925e-11
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 6.048654759136402e-14
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 2.865919492199389e-14
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 1.9688567429930524e-16
+        }
+      ],
+      "top3": [
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.9999999999210781
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 7.88325232454925e-11
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 6.048654759136402e-14
+        }
+      ]
+    },
+    "dt": {
+      "label": "urti",
+      "label_name": "上呼吸道感染",
+      "confidence": 0.8491083676268861,
+      "fallback": false,
+      "path": [
+        {
+          "feature": "E_123",
+          "name": "COPD 史",
+          "value": 0,
+          "fallback": false
+        },
+        {
+          "feature": "E_88",
+          "name": "乏力",
+          "value": 0,
+          "fallback": false
+        },
+        {
+          "feature": "E_97",
+          "name": "咽痛",
+          "value": 1,
+          "fallback": false
+        },
+        {
+          "feature": "E_94",
+          "name": "寒战",
+          "value": 0,
+          "fallback": false
+        }
+      ],
+      "node": {
+        "n": 729,
+        "label": "urti",
+        "counts": {
+          "urti": 619,
+          "bron": 77,
+          "flu": 33
+        },
+        "depth": 4
+      }
+    }
+  },
+  "missing": {
+    "hidden": [
+      "E_123"
+    ],
+    "before": {
+      "z": 0.001071828335647425,
+      "posterior": [
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.9999999999210781
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 7.88325232454925e-11
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 6.048654759136402e-14
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 2.865919492199389e-14
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 1.9688567429930524e-16
+        }
+      ],
+      "dt_fallback": false
+    },
+    "after": {
+      "id": "test-156",
+      "index": 156,
+      "gold": "urti",
+      "gold_name": "上呼吸道感染",
+      "age": 18,
+      "age_group": "18–39",
+      "sex": "男",
+      "hidden": [
+        "E_123"
+      ],
+      "observed": 15,
+      "evidence": {
+        "E_181": 1,
+        "E_97": 1,
+        "E_201": 0,
+        "E_77": 1,
+        "E_66": 0,
+        "E_94": 0,
+        "E_50": 1,
+        "E_144": 1,
+        "E_161": 0,
+        "E_88": 0,
+        "E_219": 0,
+        "E_214": 0,
+        "E_79": 0,
+        "E_222": 1,
+        "E_41": 1
+      },
+      "bn": {
+        "z": 0.0010731664484263516,
+        "trace_len": 1,
+        "peak_rows": 10,
+        "posterior": [
+          {
+            "value": "urti",
+            "name": "上呼吸道感染",
+            "p": 0.9999999999207608
+          },
+          {
+            "value": "flu",
+            "name": "流感",
+            "p": 7.883252324546749e-11
+          },
+          {
+            "value": "bron",
+            "name": "支气管炎",
+            "p": 2.990723742016495e-13
+          },
+          {
+            "value": "pneu",
+            "name": "肺炎",
+            "p": 1.0727109875004585e-13
+          },
+          {
+            "value": "sinu",
+            "name": "过敏性鼻窦炎",
+            "p": 1.9688567429924275e-16
+          }
+        ],
+        "top3": [
+          {
+            "value": "urti",
+            "name": "上呼吸道感染",
+            "p": 0.9999999999207608
+          },
+          {
+            "value": "flu",
+            "name": "流感",
+            "p": 7.883252324546749e-11
+          },
+          {
+            "value": "bron",
+            "name": "支气管炎",
+            "p": 2.990723742016495e-13
+          }
+        ]
+      },
+      "dt": {
+        "label": "bron",
+        "label_name": "支气管炎",
+        "confidence": 0.2,
+        "fallback": true,
+        "path": [
+          {
+            "feature": "E_123",
+            "name": "COPD 史",
+            "value": "未知",
+            "fallback": true
+          }
+        ],
+        "node": {
+          "n": 4000,
+          "label": "bron",
+          "counts": {
+            "urti": 800,
+            "flu": 800,
+            "sinu": 800,
+            "bron": 800,
+            "pneu": 800
+          },
+          "depth": 0
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "total": 1000,
+    "bn": {
+      "accuracy": 0.978,
+      "correct": 978,
+      "matrix": [
+        [
+          196,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          198,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          10,
+          189,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          195,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          200
+        ]
+      ]
+    },
+    "dt": {
+      "accuracy": 0.858,
+      "correct": 858,
+      "matrix": [
+        [
+          148,
+          0,
+          34,
+          0,
+          18
+        ],
+        [
+          23,
+          154,
+          0,
+          0,
+          23
+        ],
+        [
+          0,
+          10,
+          179,
+          0,
+          11
+        ],
+        [
+          10,
+          0,
+          11,
+          177,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          200
+        ]
+      ]
+    },
+    "unpruned": {
+      "accuracy": 0.965,
+      "correct": 965,
+      "matrix": [
+        [
+          189,
+          2,
+          1,
+          8,
+          0
+        ],
+        [
+          1,
+          191,
+          5,
+          0,
+          3
+        ],
+        [
+          1,
+          9,
+          190,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          195,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          200
+        ]
+      ],
+      "size": {
+        "nodes": 334,
+        "leaves": 180,
+        "depth": 18
+      },
+      "max_depth": null,
+      "min_leaf": 1
+    },
+    "pruned_size": {
+      "nodes": 17,
+      "leaves": 9,
+      "depth": 4
+    },
+    "labels": [
+      "urti",
+      "bron",
+      "pneu",
+      "flu",
+      "sinu"
+    ]
+  },
+  "teaching_cases": [
+    {
+      "id": "test-156",
+      "tag": "典型",
+      "gold": "urti",
+      "gold_name": "上呼吸道感染",
+      "age": 18,
+      "sex": "男",
+      "positive": 7,
+      "bn_pred": "urti",
+      "bn_pred_name": "上呼吸道感染",
+      "bn_top_p": 0.9999999999210781,
+      "bn_posterior": [
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.9999999999210781
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 7.88325232454925e-11
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 6.048654759136402e-14
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 2.865919492199389e-14
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 1.9688567429930524e-16
+        }
+      ],
+      "dt_label": "urti",
+      "dt_label_name": "上呼吸道感染",
+      "dt_confidence": 0.8491083676268861,
+      "dt_fallback": false,
+      "dt_node_n": 729,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 0 THEN 上呼吸道感染"
+    },
+    {
+      "id": "test-201",
+      "tag": "典型",
+      "gold": "bron",
+      "gold_name": "支气管炎",
+      "age": 51,
+      "sex": "女",
+      "positive": 7,
+      "bn_pred": "bron",
+      "bn_pred_name": "支气管炎",
+      "bn_top_p": 0.9999999391219333,
+      "bn_posterior": [
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 0.9999999391219333
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 5.8609781218437085e-08
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 1.8072109789818596e-09
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 4.604631407517992e-10
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 6.112995636259843e-13
+        }
+      ],
+      "dt_label": "bron",
+      "dt_label_name": "支气管炎",
+      "dt_confidence": 0.9815668202764977,
+      "dt_fallback": false,
+      "dt_node_n": 651,
+      "dt_rule": "IF COPD 史 = 1 AND 肌肉酸痛 = 0 AND 寒战 = 0 AND 食欲下降 = 0 THEN 支气管炎"
+    },
+    {
+      "id": "test-556",
+      "tag": "典型",
+      "gold": "pneu",
+      "gold_name": "肺炎",
+      "age": 0,
+      "sex": "女",
+      "positive": 7,
+      "bn_pred": "pneu",
+      "bn_pred_name": "肺炎",
+      "bn_top_p": 0.999999999184156,
+      "bn_posterior": [
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 0.999999999184156
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 4.4343617946199306e-10
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 3.7231659045602237e-10
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 9.113678732856912e-14
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 8.130518057205932e-20
+        }
+      ],
+      "dt_label": "pneu",
+      "dt_label_name": "肺炎",
+      "dt_confidence": 0.48773006134969327,
+      "dt_fallback": false,
+      "dt_node_n": 326,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 1 THEN 肺炎"
+    },
+    {
+      "id": "test-20",
+      "tag": "典型",
+      "gold": "flu",
+      "gold_name": "流感",
+      "age": 33,
+      "sex": "女",
+      "positive": 8,
+      "bn_pred": "flu",
+      "bn_pred_name": "流感",
+      "bn_top_p": 0.9999999997454744,
+      "bn_posterior": [
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.9999999997454744
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 1.966187733094653e-10
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 5.7906789891293163e-11
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 9.321935947327705e-17
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 2.3618013417929678e-20
+        }
+      ],
+      "dt_label": "flu",
+      "dt_label_name": "流感",
+      "dt_confidence": 1.0,
+      "dt_fallback": false,
+      "dt_node_n": 619,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 1 THEN 流感"
+    },
+    {
+      "id": "test-19",
+      "tag": "非典型",
+      "gold": "sinu",
+      "gold_name": "过敏性鼻窦炎",
+      "age": 56,
+      "sex": "男",
+      "positive": 1,
+      "bn_pred": "sinu",
+      "bn_pred_name": "过敏性鼻窦炎",
+      "bn_top_p": 0.992539746493914,
+      "bn_posterior": [
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 0.992539746493914
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 0.0043659463749033305
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.001752971656131566
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.0010714077385509243
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 0.00026992773650026165
+        }
+      ],
+      "dt_label": "sinu",
+      "dt_label_name": "过敏性鼻窦炎",
+      "dt_confidence": 0.7835455435847208,
+      "dt_fallback": false,
+      "dt_node_n": 1021,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎"
+    },
+    {
+      "id": "test-29",
+      "tag": "非典型",
+      "gold": "sinu",
+      "gold_name": "过敏性鼻窦炎",
+      "age": 54,
+      "sex": "女",
+      "positive": 1,
+      "bn_pred": "sinu",
+      "bn_pred_name": "过敏性鼻窦炎",
+      "bn_top_p": 0.998629287641274,
+      "bn_posterior": [
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 0.998629287641274
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.0010658415801586224
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 0.00015685044657151543
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.00013505899924402365
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 1.2961332751740463e-05
+        }
+      ],
+      "dt_label": "sinu",
+      "dt_label_name": "过敏性鼻窦炎",
+      "dt_confidence": 0.7835455435847208,
+      "dt_fallback": false,
+      "dt_node_n": 1021,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎"
+    },
+    {
+      "id": "test-32",
+      "tag": "非典型",
+      "gold": "sinu",
+      "gold_name": "过敏性鼻窦炎",
+      "age": 53,
+      "sex": "女",
+      "positive": 1,
+      "bn_pred": "sinu",
+      "bn_pred_name": "过敏性鼻窦炎",
+      "bn_top_p": 0.998629287641274,
+      "bn_posterior": [
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 0.998629287641274
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.0010658415801586224
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 0.00015685044657151543
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.00013505899924402365
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 1.2961332751740463e-05
+        }
+      ],
+      "dt_label": "sinu",
+      "dt_label_name": "过敏性鼻窦炎",
+      "dt_confidence": 0.7835455435847208,
+      "dt_fallback": false,
+      "dt_node_n": 1021,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎"
+    },
+    {
+      "id": "test-719",
+      "tag": "混淆",
+      "gold": "urti",
+      "gold_name": "上呼吸道感染",
+      "age": 36,
+      "sex": "男",
+      "positive": 3,
+      "bn_pred": "urti",
+      "bn_pred_name": "上呼吸道感染",
+      "bn_top_p": 0.30570613452196255,
+      "bn_posterior": [
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.30570613452196255
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 0.28216438814879957
+        },
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.23420098438446899
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 0.16730945598560823
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 0.01061903695916075
+        }
+      ],
+      "dt_label": "sinu",
+      "dt_label_name": "过敏性鼻窦炎",
+      "dt_confidence": 0.7835455435847208,
+      "dt_fallback": false,
+      "dt_node_n": 1021,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 0 AND 肌肉酸痛 = 0 THEN 过敏性鼻窦炎"
+    },
+    {
+      "id": "test-331",
+      "tag": "混淆",
+      "gold": "urti",
+      "gold_name": "上呼吸道感染",
+      "age": 67,
+      "sex": "男",
+      "positive": 5,
+      "bn_pred": "flu",
+      "bn_pred_name": "流感",
+      "bn_top_p": 0.5187539209530986,
+      "bn_posterior": [
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.5187539209530986
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.4812458005687761
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 2.281645059783622e-07
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 5.025581169947506e-08
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 5.7807652768060974e-11
+        }
+      ],
+      "dt_label": "urti",
+      "dt_label_name": "上呼吸道感染",
+      "dt_confidence": 0.8491083676268861,
+      "dt_fallback": false,
+      "dt_node_n": 729,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 0 THEN 上呼吸道感染"
+    },
+    {
+      "id": "test-956",
+      "tag": "混淆",
+      "gold": "flu",
+      "gold_name": "流感",
+      "age": 16,
+      "sex": "男",
+      "positive": 5,
+      "bn_pred": "flu",
+      "bn_pred_name": "流感",
+      "bn_top_p": 0.5187539209530986,
+      "bn_posterior": [
+        {
+          "value": "flu",
+          "name": "流感",
+          "p": 0.5187539209530986
+        },
+        {
+          "value": "urti",
+          "name": "上呼吸道感染",
+          "p": 0.4812458005687761
+        },
+        {
+          "value": "bron",
+          "name": "支气管炎",
+          "p": 2.281645059783622e-07
+        },
+        {
+          "value": "pneu",
+          "name": "肺炎",
+          "p": 5.025581169947506e-08
+        },
+        {
+          "value": "sinu",
+          "name": "过敏性鼻窦炎",
+          "p": 5.7807652768060974e-11
+        }
+      ],
+      "dt_label": "urti",
+      "dt_label_name": "上呼吸道感染",
+      "dt_confidence": 0.8491083676268861,
+      "dt_fallback": false,
+      "dt_node_n": 729,
+      "dt_rule": "IF COPD 史 = 0 AND 乏力 = 0 AND 咽痛 = 1 AND 寒战 = 0 THEN 上呼吸道感染"
+    }
+  ],
+  "shape_assertions": {
+    "checks": [
+      {
+        "name": "train",
+        "actual": 4000,
+        "expected": 4000,
+        "passed": true
+      },
+      {
+        "name": "test",
+        "actual": 1000,
+        "expected": 1000,
+        "passed": true
+      },
+      {
+        "name": "features",
+        "actual": 16,
+        "expected": 16,
+        "passed": true
+      },
+      {
+        "name": "labels",
+        "actual": 5,
+        "expected": 5,
+        "passed": true
+      },
+      {
+        "name": "dt_features",
+        "actual": 18,
+        "expected": 18,
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "note": "位掩码方向 (mask >> j) & 1（j = features 下标）；年龄四段 <18 / 18–39 / 40–64 / 65+；BN 只用 16 证据，DT 用 18 特征。"
+  },
+  "fallback_case": {
+    "hidden": [
+      "E_123"
+    ],
+    "hidden_name": "COPD 史",
+    "fallback": true,
+    "fallback_depth": 0,
+    "dt_label": "bron",
+    "dt_label_name": "支气管炎",
+    "dt_confidence": 0.2,
+    "dt_node": {
+      "n": 4000,
+      "label": "bron",
+      "counts": {
+        "urti": 800,
+        "flu": 800,
+        "sinu": 800,
+        "bron": 800,
+        "pneu": 800
+      },
+      "depth": 0
+    },
+    "dt_path": [
+      {
+        "feature": "E_123",
+        "name": "COPD 史",
+        "value": "未知",
+        "fallback": true
+      }
+    ],
+    "bn_top1_before": {
+      "value": "urti",
+      "name": "上呼吸道感染",
+      "p": 0.9999999999210781
+    },
+    "bn_top1_after": {
+      "value": "urti",
+      "name": "上呼吸道感染",
+      "p": 0.9999999999207608
+    },
+    "bn_trace_len_after": 1,
+    "note": "根特征未知时 DT 无分支可走，直接回退到根节点多数类；BN 则对该变量求和消元，后验几乎不变。"
+  },
+  "dt_ccp": {
+    "split": {
+      "val_ratio": 0.2,
+      "seed": 20260902,
+      "stratified": true,
+      "fit_rows": 3200,
+      "val_rows": 800
+    },
+    "fit_tree": {
+      "nodes": 275,
+      "leaves": 147,
+      "depth": 16
+    },
+    "sequence_steps": 31,
+    "selected_step": 11,
+    "selected_alpha": 0.0,
+    "selected_val_accuracy": 0.9775,
+    "val_nodes_at_selection": 175,
+    "replayed_steps": 11,
+    "full_tree": {
+      "nodes": 334,
+      "leaves": 180,
+      "depth": 18
+    },
+    "pruned_tree": {
+      "nodes": 211,
+      "leaves": 113,
+      "depth": 15
+    },
+    "accuracy": 0.963,
+    "correct": 963,
+    "matrix": [
+      [
+        195,
+        2,
+        0,
+        3,
+        0
+      ],
+      [
+        3,
+        191,
+        3,
+        0,
+        3
+      ],
+      [
+        1,
+        9,
+        190,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        1,
+        187,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        200
+      ]
+    ],
+    "val_curve": [
+      {
+        "step": 1,
+        "alpha": 0.0,
+        "nodes": 259,
+        "leaves": 138,
+        "val_accuracy": 0.97375
+      },
+      {
+        "step": 2,
+        "alpha": 0.0,
+        "nodes": 255,
+        "leaves": 136,
+        "val_accuracy": 0.97375
+      },
+      {
+        "step": 3,
+        "alpha": 0.0,
+        "nodes": 251,
+        "leaves": 134,
+        "val_accuracy": 0.97375
+      },
+      {
+        "step": 4,
+        "alpha": 0.0,
+        "nodes": 235,
+        "leaves": 125,
+        "val_accuracy": 0.97125
+      },
+      {
+        "step": 5,
+        "alpha": 0.0,
+        "nodes": 231,
+        "leaves": 123,
+        "val_accuracy": 0.97
+      },
+      {
+        "step": 6,
+        "alpha": 0.0,
+        "nodes": 227,
+        "leaves": 121,
+        "val_accuracy": 0.97
+      },
+      {
+        "step": 7,
+        "alpha": 0.0,
+        "nodes": 223,
+        "leaves": 119,
+        "val_accuracy": 0.97
+      },
+      {
+        "step": 8,
+        "alpha": 0.0,
+        "nodes": 219,
+        "leaves": 117,
+        "val_accuracy": 0.97
+      },
+      {
+        "step": 9,
+        "alpha": 0.0,
+        "nodes": 197,
+        "leaves": 105,
+        "val_accuracy": 0.97625
+      },
+      {
+        "step": 10,
+        "alpha": 0.0,
+        "nodes": 189,
+        "leaves": 101,
+        "val_accuracy": 0.97625
+      },
+      {
+        "step": 11,
+        "alpha": 0.0,
+        "nodes": 175,
+        "leaves": 94,
+        "val_accuracy": 0.9775
+      },
+      {
+        "step": 12,
+        "alpha": 0.0,
+        "nodes": 139,
+        "leaves": 75,
+        "val_accuracy": 0.97625
+      },
+      {
+        "step": 13,
+        "alpha": 0.0,
+        "nodes": 133,
+        "leaves": 72,
+        "val_accuracy": 0.96625
+      },
+      {
+        "step": 14,
+        "alpha": 0.3333333333333333,
+        "nodes": 125,
+        "leaves": 68,
+        "val_accuracy": 0.965
+      },
+      {
+        "step": 15,
+        "alpha": 0.4,
+        "nodes": 111,
+        "leaves": 60,
+        "val_accuracy": 0.965
+      },
+      {
+        "step": 16,
+        "alpha": 0.0,
+        "nodes": 105,
+        "leaves": 57,
+        "val_accuracy": 0.96375
+      },
+      {
+        "step": 17,
+        "alpha": 0.0,
+        "nodes": 101,
+        "leaves": 55,
+        "val_accuracy": 0.9625
+      },
+      {
+        "step": 18,
+        "alpha": 0.42857142857142855,
+        "nodes": 87,
+        "leaves": 47,
+        "val_accuracy": 0.95875
+      },
+      {
+        "step": 19,
+        "alpha": 0.4444444444444444,
+        "nodes": 69,
+        "leaves": 37,
+        "val_accuracy": 0.95125
+      },
+      {
+        "step": 20,
+        "alpha": 0.6666666666666666,
+        "nodes": 61,
+        "leaves": 33,
+        "val_accuracy": 0.9525
+      },
+      {
+        "step": 21,
+        "alpha": 0.75,
+        "nodes": 53,
+        "leaves": 28,
+        "val_accuracy": 0.9525
+      },
+      {
+        "step": 22,
+        "alpha": 1.0,
+        "nodes": 41,
+        "leaves": 21,
+        "val_accuracy": 0.9475
+      },
+      {
+        "step": 23,
+        "alpha": 4.0,
+        "nodes": 37,
+        "leaves": 19,
+        "val_accuracy": 0.94125
+      },
+      {
+        "step": 24,
+        "alpha": 5.0,
+        "nodes": 33,
+        "leaves": 17,
+        "val_accuracy": 0.93125
+      },
+      {
+        "step": 25,
+        "alpha": 5.0,
+        "nodes": 29,
+        "leaves": 15,
+        "val_accuracy": 0.91875
+      },
+      {
+        "step": 26,
+        "alpha": 10.0,
+        "nodes": 25,
+        "leaves": 13,
+        "val_accuracy": 0.90375
+      },
+      {
+        "step": 27,
+        "alpha": 17.0,
+        "nodes": 21,
+        "leaves": 11,
+        "val_accuracy": 0.8925
+      },
+      {
+        "step": 28,
+        "alpha": 22.0,
+        "nodes": 13,
+        "leaves": 7,
+        "val_accuracy": 0.83875
+      },
+      {
+        "step": 29,
+        "alpha": 61.0,
+        "nodes": 9,
+        "leaves": 5,
+        "val_accuracy": 0.66
+      },
+      {
+        "step": 30,
+        "alpha": 98.0,
+        "nodes": 5,
+        "leaves": 3,
+        "val_accuracy": 0.515
+      },
+      {
+        "step": 31,
+        "alpha": 494.0,
+        "nodes": 1,
+        "leaves": 1,
+        "val_accuracy": 0.2
+      }
+    ],
+    "test_curve": [
+      {
+        "step": 1,
+        "nodes": 328,
+        "leaves": 177,
+        "depth": 18,
+        "accuracy": 0.965,
+        "selected": false
+      },
+      {
+        "step": 4,
+        "nodes": 271,
+        "leaves": 146,
+        "depth": 18,
+        "accuracy": 0.96,
+        "selected": false
+      },
+      {
+        "step": 7,
+        "nodes": 243,
+        "leaves": 131,
+        "depth": 15,
+        "accuracy": 0.96,
+        "selected": false
+      },
+      {
+        "step": 10,
+        "nodes": 219,
+        "leaves": 118,
+        "depth": 15,
+        "accuracy": 0.961,
+        "selected": false
+      },
+      {
+        "step": 13,
+        "nodes": 128,
+        "leaves": 68,
+        "depth": 15,
+        "accuracy": 0.964,
+        "selected": false
+      },
+      {
+        "step": 16,
+        "nodes": 104,
+        "leaves": 55,
+        "depth": 13,
+        "accuracy": 0.957,
+        "selected": false
+      },
+      {
+        "step": 19,
+        "nodes": 75,
+        "leaves": 39,
+        "depth": 12,
+        "accuracy": 0.952,
+        "selected": false
+      },
+      {
+        "step": 22,
+        "nodes": 51,
+        "leaves": 26,
+        "depth": 9,
+        "accuracy": 0.949,
+        "selected": false
+      },
+      {
+        "step": 25,
+        "nodes": 33,
+        "leaves": 17,
+        "depth": 7,
+        "accuracy": 0.929,
+        "selected": false
+      },
+      {
+        "step": 28,
+        "nodes": 21,
+        "leaves": 11,
+        "depth": 7,
+        "accuracy": 0.884,
+        "selected": false
+      },
+      {
+        "step": 31,
+        "nodes": 9,
+        "leaves": 5,
+        "depth": 3,
+        "accuracy": 0.642,
+        "selected": false
+      }
+    ],
+    "baseline": {
+      "prepruned": {
+        "accuracy": 0.858,
+        "size": {
+          "nodes": 17,
+          "leaves": 9,
+          "depth": 4
+        }
+      },
+      "unpruned": {
+        "accuracy": 0.965,
+        "size": {
+          "nodes": 334,
+          "leaves": 180,
+          "depth": 18
+        }
+      }
+    },
+    "delta_vs_unpruned": {
+      "nodes": 211,
+      "leaves": 113,
+      "depth": 15,
+      "accuracy": -0.0020000000000000018
+    }
+  },
+  "bn_pool": {
+    "phi_threshold": 0.3,
+    "clusters": [
+      {
+        "members": [
+          "E_181"
+        ],
+        "size": 1
+      },
+      {
+        "members": [
+          "E_97",
+          "E_77",
+          "E_66",
+          "E_94",
+          "E_50",
+          "E_144",
+          "E_161",
+          "E_88",
+          "E_219",
+          "E_214",
+          "E_123",
+          "E_222",
+          "E_41"
+        ],
+        "size": 13
+      },
+      {
+        "members": [
+          "E_201"
+        ],
+        "size": 1
+      },
+      {
+        "members": [
+          "E_79"
+        ],
+        "size": 1
+      }
+    ],
+    "cluster_count": 4,
+    "gamma_grid": [
+      {
+        "gamma": 0.0,
+        "val_accuracy": 0.9875
+      },
+      {
+        "gamma": 0.25,
+        "val_accuracy": 0.985
+      },
+      {
+        "gamma": 0.5,
+        "val_accuracy": 0.9825
+      },
+      {
+        "gamma": 0.75,
+        "val_accuracy": 0.96
+      },
+      {
+        "gamma": 1.0,
+        "val_accuracy": 0.87625
+      }
+    ],
+    "gamma_selected": 0.0,
+    "val_accuracy_selected": 0.9875,
+    "split": {
+      "val_ratio": 0.2,
+      "seed": 20260903,
+      "fit_rows": 3200,
+      "val_rows": 800
+    },
+    "evidence_count": 16,
+    "note": "γ=0 等价于原始朴素贝叶斯；改进不删除任何证据，只对相关簇内部降权。",
+    "top_pairs": [
+      {
+        "a": "E_222",
+        "b": "E_41",
+        "phi": 0.609045036518818,
+        "chi2": 1483.7434260328337,
+        "p_value": 0.0
+      },
+      {
+        "a": "E_66",
+        "b": "E_123",
+        "phi": 0.577397152366399,
+        "chi2": 1333.5498862433064,
+        "p_value": 5.786712412454093e-292
+      },
+      {
+        "a": "E_77",
+        "b": "E_123",
+        "phi": 0.565224189393277,
+        "chi2": 1277.9135371011482,
+        "p_value": 7.127732387683527e-280
+      },
+      {
+        "a": "E_219",
+        "b": "E_123",
+        "phi": 0.556530627927435,
+        "chi2": 1238.9053592852206,
+        "p_value": 2.1389005115059965e-271
+      },
+      {
+        "a": "E_94",
+        "b": "E_161",
+        "phi": 0.5284692736189531,
+        "chi2": 1117.1190926373758,
+        "p_value": 6.283095299544923e-245
+      },
+      {
+        "a": "E_66",
+        "b": "E_219",
+        "phi": 0.4912336200687247,
+        "chi2": 965.2418779432966,
+        "p_value": 6.450042307208798e-212
+      }
+    ],
+    "chi2_diagnostic": {
+      "note": "每条证据与其他证据的最大 |φ| 及对应 p 值；仅作诊断，不用于筛特征。",
+      "weakest": [
+        {
+          "feature": "E_201",
+          "max_abs_phi": 0.1267503739494146,
+          "min_p_value": 1.0889169848152505e-15
+        },
+        {
+          "feature": "E_79",
+          "max_abs_phi": 0.25351756699305705,
+          "min_p_value": 7.413296284002954e-58
+        },
+        {
+          "feature": "E_181",
+          "max_abs_phi": 0.29343767813787364,
+          "min_p_value": 6.94555202257141e-77
+        },
+        {
+          "feature": "E_214",
+          "max_abs_phi": 0.3713445453178656,
+          "min_p_value": 5.685065483292432e-122
+        },
+        {
+          "feature": "E_97",
+          "max_abs_phi": 0.38062829103386947,
+          "min_p_value": 4.789843048957473e-128
+        }
+      ]
+    },
+    "test_accuracy_before": 0.978,
+    "test_accuracy_after": 0.978,
+    "test_accuracy_delta": 0.0,
+    "saturation_before": {
+      "mean_top_posterior": 0.9813122684899966,
+      "cases_above_0.999": 626,
+      "cases_above_0.99": 905,
+      "total": 1000
+    },
+    "saturation_after": {
+      "mean_top_posterior": 0.9813122684899966,
+      "cases_above_0.999": 626,
+      "cases_above_0.99": 905,
+      "total": 1000
+    },
+    "case156": {
+      "before": [
+        {
+          "value": "urti",
+          "p": 0.9999999999210782
+        },
+        {
+          "value": "flu",
+          "p": 7.883252324549259e-11
+        },
+        {
+          "value": "bron",
+          "p": 6.048654759136402e-14
+        },
+        {
+          "value": "pneu",
+          "p": 2.8659194921993724e-14
+        },
+        {
+          "value": "sinu",
+          "p": 1.9688567429930458e-16
+        }
+      ],
+      "after": [
+        {
+          "value": "urti",
+          "p": 0.9999999999210782
+        },
+        {
+          "value": "flu",
+          "p": 7.883252324549259e-11
+        },
+        {
+          "value": "bron",
+          "p": 6.048654759136402e-14
+        },
+        {
+          "value": "pneu",
+          "p": 2.8659194921993724e-14
+        },
+        {
+          "value": "sinu",
+          "p": 1.9688567429930458e-16
+        }
+      ],
+      "z_before": 0.0010718283356474267,
+      "z_after": 0.0010718283356474267,
+      "max_before": 0.9999999999210782,
+      "max_after": 0.9999999999210782,
+      "top1_changed": false
+    },
+    "baseline_accuracy": 0.978
+  },
+  "bn_tan": {
+    "tree_edges": [
+      {
+        "child": "E_201",
+        "parent": "E_181",
+        "mi": 0.010646664265942655
+      },
+      {
+        "child": "E_77",
+        "parent": "E_201",
+        "mi": 0.010320150692947783
+      },
+      {
+        "child": "E_97",
+        "parent": "E_181",
+        "mi": 0.004455667889338406
+      },
+      {
+        "child": "E_66",
+        "parent": "E_77",
+        "mi": 0.0022424458434382065
+      },
+      {
+        "child": "E_79",
+        "parent": "E_77",
+        "mi": 0.0012423851331450526
+      },
+      {
+        "child": "E_88",
+        "parent": "E_97",
+        "mi": 0.0009082403476098001
+      },
+      {
+        "child": "E_94",
+        "parent": "E_88",
+        "mi": 0.0007829301659275978
+      },
+      {
+        "child": "E_50",
+        "parent": "E_201",
+        "mi": 0.0007252048155941435
+      },
+      {
+        "child": "E_144",
+        "parent": "E_201",
+        "mi": 0.0006929976173370438
+      },
+      {
+        "child": "E_222",
+        "parent": "E_144",
+        "mi": 0.0008279703743652582
+      },
+      {
+        "child": "E_161",
+        "parent": "E_181",
+        "mi": 0.0006530082175309807
+      },
+      {
+        "child": "E_123",
+        "parent": "E_79",
+        "mi": 0.0006069644780416551
+      },
+      {
+        "child": "E_41",
+        "parent": "E_181",
+        "mi": 0.00039840530092721853
+      },
+      {
+        "child": "E_219",
+        "parent": "E_181",
+        "mi": 0.00034117449728564894
+      },
+      {
+        "child": "E_214",
+        "parent": "E_123",
+        "mi": 0.00031357704088160994
+      }
+    ],
+    "edge_count": 15,
+    "alpha": 1.0,
+    "split": {
+      "val_ratio": 0.2,
+      "seed": 20260903,
+      "fit_rows": 3200,
+      "val_rows": 800
+    },
+    "val_accuracy": 0.98625,
+    "test_accuracy": 0.978,
+    "saturation": {
+      "mean_top_posterior": 0.9831128335245316,
+      "cases_above_0.999": 667,
+      "cases_above_0.99": 893,
+      "total": 1000
+    },
+    "labels": [
+      "urti",
+      "bron",
+      "pneu",
+      "flu",
+      "sinu"
+    ],
+    "case156": {
+      "posterior": [
+        {
+          "value": "urti",
+          "p": 0.9999999965491402
+        },
+        {
+          "value": "bron",
+          "p": 2.4151707697818704e-09
+        },
+        {
+          "value": "flu",
+          "p": 1.0348260919958307e-09
+        },
+        {
+          "value": "pneu",
+          "p": 4.990719803371031e-13
+        },
+        {
+          "value": "sinu",
+          "p": 3.6382760236793254e-13
+        }
+      ],
+      "z": 0.0012590031315961355,
+      "max": 0.9999999965491402,
+      "top1": "urti"
+    },
+    "baseline_accuracy": 0.978,
+    "delta_accuracy": 0.0
+  },
+  "bn_calib": {
+    "temperature_grid": [
+      {
+        "temperature": 1.0,
+        "val_mean_nll": 0.030053953904434962,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 1.5,
+        "val_mean_nll": 0.0406487593739546,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 2.0,
+        "val_mean_nll": 0.06142470883983972,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 3.0,
+        "val_mean_nll": 0.12540153280238625,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 4.0,
+        "val_mean_nll": 0.20257222799416844,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 6.0,
+        "val_mean_nll": 0.3597140448878717,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 8.0,
+        "val_mean_nll": 0.5024656166109552,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 12.0,
+        "val_mean_nll": 0.7282435249736282,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 20.0,
+        "val_mean_nll": 1.0006637243088945,
+        "val_accuracy": 0.9875
+      },
+      {
+        "temperature": 40.0,
+        "val_mean_nll": 1.2736708466482227,
+        "val_accuracy": 0.9875
+      }
+    ],
+    "temperature_selected": 1.0,
+    "val_nll_selected": 0.030053953904434962,
+    "split": {
+      "val_ratio": 0.2,
+      "seed": 20260904,
+      "fit_rows": 3200,
+      "val_rows": 800
+    },
+    "before": {
+      "accuracy": 0.978,
+      "correct": 978,
+      "mean_nll": 0.054657772291529225,
+      "mean_top_posterior": 0.9813122684899966,
+      "cases_above_0.999": 626,
+      "cases_above_0.99": 905,
+      "total": 1000
+    },
+    "after": {
+      "accuracy": 0.978,
+      "correct": 978,
+      "mean_nll": 0.054657772291529225,
+      "mean_top_posterior": 0.9813122684899966,
+      "cases_above_0.999": 626,
+      "cases_above_0.99": 905,
+      "total": 1000
+    },
+    "note": "单调变换：Top-1 排名不变，只改概率数值；解决‘概率不可解释’，不解决分类错误。",
+    "case156": {
+      "posterior_before": [
+        {
+          "value": "urti",
+          "p": 0.9999999999210782
+        },
+        {
+          "value": "flu",
+          "p": 7.883252324549259e-11
+        },
+        {
+          "value": "bron",
+          "p": 6.048654759136402e-14
+        },
+        {
+          "value": "pneu",
+          "p": 2.8659194921993724e-14
+        },
+        {
+          "value": "sinu",
+          "p": 1.9688567429930317e-16
+        }
+      ],
+      "posterior_after": [
+        {
+          "value": "urti",
+          "p": 0.9999999999210782
+        },
+        {
+          "value": "flu",
+          "p": 7.883252324549259e-11
+        },
+        {
+          "value": "bron",
+          "p": 6.048654759136402e-14
+        },
+        {
+          "value": "pneu",
+          "p": 2.8659194921993724e-14
+        },
+        {
+          "value": "sinu",
+          "p": 1.9688567429930317e-16
+        }
+      ]
+    },
+    "baseline_accuracy": 0.978
+  },
+  "bn_selective": {
+    "tau_grid": [
+      0.5,
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.99,
+      0.995,
+      0.999
+    ],
+    "tau_selected": 0.8,
+    "guarantee": 0.99,
+    "val_curve": [
+      {
+        "tau": 0.5,
+        "covered": 797,
+        "coverage": 0.99625,
+        "covered_correct": 788,
+        "accuracy_covered": 0.9887076537013801,
+        "accuracy_all": 0.98875
+      },
+      {
+        "tau": 0.8,
+        "covered": 781,
+        "coverage": 0.97625,
+        "covered_correct": 777,
+        "accuracy_covered": 0.9948783610755442,
+        "accuracy_all": 0.98875
+      },
+      {
+        "tau": 0.9,
+        "covered": 753,
+        "coverage": 0.94125,
+        "covered_correct": 753,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.98875
+      },
+      {
+        "tau": 0.95,
+        "covered": 736,
+        "coverage": 0.92,
+        "covered_correct": 736,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.98875
+      },
+      {
+        "tau": 0.98,
+        "covered": 734,
+        "coverage": 0.9175,
+        "covered_correct": 734,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.98875
+      },
+      {
+        "tau": 0.99,
+        "covered": 733,
+        "coverage": 0.91625,
+        "covered_correct": 733,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.98875
+      },
+      {
+        "tau": 0.995,
+        "covered": 707,
+        "coverage": 0.88375,
+        "covered_correct": 707,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.98875
+      },
+      {
+        "tau": 0.999,
+        "covered": 509,
+        "coverage": 0.63625,
+        "covered_correct": 509,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.98875
+      }
+    ],
+    "test_curve": [
+      {
+        "tau": 0.5,
+        "covered": 999,
+        "coverage": 0.999,
+        "covered_correct": 977,
+        "accuracy_covered": 0.977977977977978,
+        "accuracy_all": 0.978
+      },
+      {
+        "tau": 0.8,
+        "covered": 971,
+        "coverage": 0.971,
+        "covered_correct": 959,
+        "accuracy_covered": 0.9876416065911432,
+        "accuracy_all": 0.978
+      },
+      {
+        "tau": 0.9,
+        "covered": 935,
+        "coverage": 0.935,
+        "covered_correct": 928,
+        "accuracy_covered": 0.9925133689839573,
+        "accuracy_all": 0.978
+      },
+      {
+        "tau": 0.95,
+        "covered": 910,
+        "coverage": 0.91,
+        "covered_correct": 909,
+        "accuracy_covered": 0.9989010989010989,
+        "accuracy_all": 0.978
+      },
+      {
+        "tau": 0.98,
+        "covered": 906,
+        "coverage": 0.906,
+        "covered_correct": 906,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.978
+      },
+      {
+        "tau": 0.99,
+        "covered": 905,
+        "coverage": 0.905,
+        "covered_correct": 905,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.978
+      },
+      {
+        "tau": 0.995,
+        "covered": 870,
+        "coverage": 0.87,
+        "covered_correct": 870,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.978
+      },
+      {
+        "tau": 0.999,
+        "covered": 626,
+        "coverage": 0.626,
+        "covered_correct": 626,
+        "accuracy_covered": 1.0,
+        "accuracy_all": 0.978
+      }
+    ],
+    "selected_test": {
+      "tau": 0.8,
+      "covered": 971,
+      "coverage": 0.971,
+      "covered_correct": 959,
+      "accuracy_covered": 0.9876416065911432,
+      "accuracy_all": 0.978
+    },
+    "split": {
+      "val_ratio": 0.2,
+      "seed": 20260905,
+      "fit_rows": 3200,
+      "val_rows": 800
+    },
+    "note": "τ 在训练集留出上选，测试集只汇报；被拒答的病例转人工，不计入自动判定准确率。",
+    "baseline_accuracy": 0.978
+  },
+  "improvement_meta": {
+    "generated_at": "2026-12-01T20:47:31+08:00",
+    "dt_parameters": {
+      "prepruned": {
+        "max_depth": 4,
+        "min_leaf": 8
+      },
+      "unpruned": {
+        "max_depth": null,
+        "min_leaf": 1
+      },
+      "ccp": {
+        "base": "max_depth=None, min_leaf=1",
+        "selection": "training 80/20 stratified holdout",
+        "criterion": "weakest-link cost-complexity, step chosen by val accuracy"
+      }
+    },
+    "bn_parameters": {
+      "alpha": 1.0,
+      "clusters_phi_threshold": 0.3,
+      "tan": "Chow–Liu tree over 16 evidences, Laplace alpha=1.0"
+    },
+    "no_test_leakage": "所有选择（α/步数、γ、T、τ）都只在训练集留出上做；测试集只汇报。"
+  }
+}
